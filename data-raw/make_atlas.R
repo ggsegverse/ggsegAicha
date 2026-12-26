@@ -15,10 +15,23 @@ aicha <- create_cortical_from_annotation(
   skip_existing = TRUE,
   cleanup = FALSE
 ) |>
-  atlas_region_contextual("unknown|Unknown", "label")
+  atlas_region_contextual("unknown|Unknown", "label") |>
+  atlas_polish(keep = 0.4, pattern = context_pattern) |>
+  atlas_polish(keep = 0.1, exclude = context_pattern)
 
 print(aicha)
 plot(aicha)
 
 .aicha <- aicha
-usethis::use_data(.aicha, overwrite = TRUE, compress = "xz", internal = TRUE)
+# make_subcortical.R adds `.aicha_sub` to the same file, so merge rather
+# than overwrite.
+sysdata_path <- here::here("R", "sysdata.rda")
+sysdata_env <- new.env(parent = emptyenv())
+if (file.exists(sysdata_path)) load(sysdata_path, envir = sysdata_env)
+sysdata_env$.aicha <- .aicha
+save(
+  list = ls(sysdata_env, all.names = TRUE),
+  envir = sysdata_env,
+  file = sysdata_path,
+  compress = "xz"
+)

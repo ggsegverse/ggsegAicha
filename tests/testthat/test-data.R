@@ -33,13 +33,13 @@ describe("aicha_sub atlas", {
   })
 
   it("has 20 parcels per hemisphere", {
-    core <- aicha_sub()$core
+    core <- ggseg.formats::atlas_core(aicha_sub())
     expect_equal(nrow(core), 40)
     expect_equal(as.integer(table(core$hemi)[c("left", "right")]), c(20L, 20L))
   })
 
   it("covers the five subcortical structures", {
-    labels <- aicha_sub()$core$label
+    labels <- ggseg.formats::atlas_labels(aicha_sub())
     structures <- unique(sub("_[0-9]+_(Left|Right)$", "", labels))
     expect_setequal(
       structures,
@@ -47,14 +47,17 @@ describe("aicha_sub atlas", {
     )
   })
 
-  it("has 2D polygon geometry in four views", {
-    expect_true(ggseg.formats::is_atlas_polygon(aicha_sub()))
-    expect_length(ggseg.formats::atlas_views(aicha_sub()), 4)
+  it("draws every structure with at least one axial and one coronal view", {
+    atlas <- aicha_sub()
+    expect_true(ggseg.formats::is_atlas_polygon(atlas))
+    planes <- sub("_\\d+$", "", ggseg.formats::atlas_views(atlas))
+    expect_setequal(planes, c("axial", "coronal"))
+    expect_length(ggseg.formats::atlas_undrawn(atlas), 0)
   })
 
   it("has 3D meshes for every label", {
     meshes <- ggseg.formats::atlas_meshes(aicha_sub())
-    expect_setequal(meshes$label, aicha_sub()$core$label)
+    expect_setequal(meshes$label, ggseg.formats::atlas_labels(aicha_sub()))
   })
 
   it("gives both hemispheres of a parcel the same colour", {
