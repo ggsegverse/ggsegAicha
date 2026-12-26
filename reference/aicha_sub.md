@@ -52,22 +52,22 @@ aicha_sub()
 #> Type: subcortical
 #> Regions: 20
 #> Hemispheres: left, right
-#> Views: axial_1, axial_2, coronal_1, coronal_2
+#> Views: axial_1, coronal_1
 #> Palette: ✔
 #> Rendering: ✔ ggseg
 #> ✔ ggseg3d (meshes)
 #> ────────────────────────────────────────────────────────────────────────────────
-#>     hemi     region            label
-#> 1   left amygdala 1  Amygdala_1_Left
-#> 2  right amygdala 1 Amygdala_1_Right
-#> 3   left  caudate 1   Caudate_1_Left
-#> 4  right  caudate 1  Caudate_1_Right
-#> 5   left  caudate 2   Caudate_2_Left
-#> 6  right  caudate 2  Caudate_2_Right
-#> 7   left  caudate 3   Caudate_3_Left
-#> 8  right  caudate 3  Caudate_3_Right
-#> 9   left  caudate 4   Caudate_4_Left
-#> 10 right  caudate 4  Caudate_4_Right
+#>     hemi     region            label    display
+#> 1   left amygdala 1  Amygdala_1_Left Amygdala_1
+#> 2  right amygdala 1 Amygdala_1_Right Amygdala_1
+#> 3   left  caudate 1   Caudate_1_Left  Caudate_1
+#> 4  right  caudate 1  Caudate_1_Right  Caudate_1
+#> 5   left  caudate 2   Caudate_2_Left  Caudate_2
+#> 6  right  caudate 2  Caudate_2_Right  Caudate_2
+#> 7   left  caudate 3   Caudate_3_Left  Caudate_3
+#> 8  right  caudate 3  Caudate_3_Right  Caudate_3
+#> 9   left  caudate 4   Caudate_4_Left  Caudate_4
+#> 10 right  caudate 4  Caudate_4_Right  Caudate_4
 #> ... with 30 more rows
 if (FALSE) plot(aicha_sub()) # \dontrun{}
 ```

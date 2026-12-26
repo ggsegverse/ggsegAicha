@@ -39,24 +39,24 @@ aicha()
 #> 
 #> ── aicha ggseg atlas ───────────────────────────────────────────────────────────
 #> Type: cortical
-#> Regions: 343
+#> Regions: 172
 #> Hemispheres: left, right
-#> Views: inferior, lateral, superior, medial
+#> Views: inferior, lateral, medial, superior
 #> Palette: ✔
 #> Rendering: ✔ ggseg
 #> ✔ ggseg3d (vertices)
 #> ────────────────────────────────────────────────────────────────────────────────
-#>    hemi            region                label
-#> 1  left G_Frontal_Sup-1-L lh_G_Frontal_Sup-1-L
-#> 2  left G_Frontal_Sup-2-L lh_G_Frontal_Sup-2-L
-#> 3  left G_Frontal_Sup-3-L lh_G_Frontal_Sup-3-L
-#> 4  left S_Sup_Frontal-1-L lh_S_Sup_Frontal-1-L
-#> 5  left S_Sup_Frontal-2-L lh_S_Sup_Frontal-2-L
-#> 6  left S_Sup_Frontal-3-L lh_S_Sup_Frontal-3-L
-#> 7  left S_Sup_Frontal-4-L lh_S_Sup_Frontal-4-L
-#> 8  left S_Sup_Frontal-5-L lh_S_Sup_Frontal-5-L
-#> 9  left S_Sup_Frontal-6-L lh_S_Sup_Frontal-6-L
-#> 10 left G_Frontal_Mid-1-L lh_G_Frontal_Mid-1-L
+#>    hemi          region                label         display
+#> 1  left g frontal sup 1 lh_G_Frontal_Sup-1-L G_Frontal_Sup-1
+#> 2  left g frontal sup 2 lh_G_Frontal_Sup-2-L G_Frontal_Sup-2
+#> 3  left g frontal sup 3 lh_G_Frontal_Sup-3-L G_Frontal_Sup-3
+#> 4  left s sup frontal 1 lh_S_Sup_Frontal-1-L S_Sup_Frontal-1
+#> 5  left s sup frontal 2 lh_S_Sup_Frontal-2-L S_Sup_Frontal-2
+#> 6  left s sup frontal 3 lh_S_Sup_Frontal-3-L S_Sup_Frontal-3
+#> 7  left s sup frontal 4 lh_S_Sup_Frontal-4-L S_Sup_Frontal-4
+#> 8  left s sup frontal 5 lh_S_Sup_Frontal-5-L S_Sup_Frontal-5
+#> 9  left s sup frontal 6 lh_S_Sup_Frontal-6-L S_Sup_Frontal-6
+#> 10 left g frontal mid 1 lh_G_Frontal_Mid-1-L G_Frontal_Mid-1
 #> ... with 333 more rows
 if (FALSE) plot(aicha()) # \dontrun{}
 ```
