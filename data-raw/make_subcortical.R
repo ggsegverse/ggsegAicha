@@ -6,8 +6,8 @@
 # embedded into the fsaverage5 aseg with prepare_subcortical_mni152(), which
 # registers them through the fixed mni152.register.dat transform, replaces the
 # lumped aseg structures they subdivide, and returns a merged volume plus
-# colour table for the subcortical pipeline. aseg_context() then demotes the
-# surrounding brain to grey.
+# colour table for the subcortical pipeline, with the surrounding brain
+# declared as grey anatomical context.
 #
 # The 40 parcels (ids 345-384, 20 per hemisphere) cover amygdala, caudate,
 # pallidum, putamen and thalamus. The cortical half of AICHA is built
@@ -112,7 +112,7 @@ read_aicha_lut <- function() {
 # background the rest sits on and the only geometry present in every view.
 draw_order <- function(atlas) {
   drawn <- atlas_geom(atlas)$label
-  is_silhouette <- grepl("^cortex", drawn)
+  is_silhouette <- drawn %in% ggseg.formats::atlas_context(atlas)
   by_structure <- function(x) {
     x[order(
       toupper(sub("_(Left|Right)$", "", x)),
@@ -136,8 +136,15 @@ dir.create(work_dir, showWarnings = FALSE, recursive = TRUE)
 
 lut <- read_aicha_lut()
 
+# The published volume is right-handed (RAS); mni152.register.dat assumes
+# LAS, so the grid is reordered first. World positions do not change.
+volume_las <- reorient_volume(
+  volume,
+  file.path(work_dir, "aicha_sub_las.nii.gz")
+)
+
 merged <- prepare_subcortical_mni152(
-  input_volume = volume,
+  input_volume = volume_las,
   labels = lut$idx,
   lut = lut,
   output_file = file.path(work_dir, "aicha_sub_in_aseg.nii.gz")
@@ -165,13 +172,55 @@ raw <- create_subcortical_from_volume(
 # not, since dilating it closes the sulci. Simplify before smoothing, or the
 # dropped vertices put the voxel staircase back.
 aicha_sub <- raw |>
-  aseg_context(focus = paste(lut$label, collapse = "|"), match_on = "label") |>
+  # `prepare_subcortical_mni152()` declares every `aseg` structure it kept as
+  # context, the cerebral white matter included, so the inside of the cortical
+  # ribbon arrives filled in and reads as a blob. Punch it out, then drop the
+  # structures this atlas does not want behind its parcels. The punch comes
+  # first: remove the white matter and there is nothing left to subtract.
+  #
+  # The posterior fossa goes too. AICHA parcels nothing there, so the
+  # cerebellum and brainstem are a grey blob under the ribbon that orients
+  # nobody; the ribbon does that job on its own.
+  ggseg.formats::atlas_region_op(
+    x = "Cerebral-Cortex$",
+    y = "Cerebral-White-Matter$",
+    action = "difference",
+    into = "cortex"
+  ) |>
+  ggseg.formats::atlas_region_remove(
+    paste(
+      "Cerebral-Cortex$",
+      "Cerebral-White-Matter",
+      "WM-hypointensities",
+      "-Ventricle",
+      "-Vent$",
+      "CSF",
+      "choroid-plexus",
+      "vessel",
+      "CC_",
+      "Cerebellum",
+      "Brain-Stem",
+      sep = "|"
+    ),
+    match_on = "label"
+  ) |>
   atlas_view_gather() |>
-  atlas_dilate(0.6, exclude = "^cortex") |>
-  atlas_simplify(keep = 0.2, labels = "^cortex") |>
-  atlas_simplify(keep = 0.25, exclude = "^cortex") |>
+  atlas_dilate(0.6, exclude = ggseg.formats::context()) |>
+  atlas_simplify(keep = 0.2, labels = ggseg.formats::context()) |>
+  atlas_simplify(keep = 0.25, exclude = ggseg.formats::context()) |>
   atlas_smooth(smoothness = 0.4) |>
+  # The two slabs that between them draw all 40 parcels, one of each plane.
+  # The other two repeated what these already show.
+  atlas_view_keep(c("axial_1", "coronal_1")) |>
   draw_order()
+
+undrawn <- ggseg.formats::atlas_undrawn(aicha_sub)
+if (length(undrawn)) {
+  cli::cli_abort(c(
+    "The kept slabs no longer draw every parcel.",
+    "x" = "Undrawn: {.val {undrawn}}"
+  ))
+}
 
 cli::cli_alert_success(
   "{length(atlas_labels(aicha_sub))} structures in \\
