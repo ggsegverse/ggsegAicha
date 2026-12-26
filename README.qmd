@@ -61,6 +61,7 @@ pak::pak("ggsegverse/ggsegAicha")
 #| label: aicha
 #| fig-height: 7
 library(ggseg)
+library(ggseg.formats)
 library(ggsegAicha)
 
 plot(aicha())
