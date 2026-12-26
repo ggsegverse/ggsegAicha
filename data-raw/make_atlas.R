@@ -27,7 +27,9 @@ plot(aicha)
 # than overwrite.
 sysdata_path <- here::here("R", "sysdata.rda")
 sysdata_env <- new.env(parent = emptyenv())
-if (file.exists(sysdata_path)) load(sysdata_path, envir = sysdata_env)
+if (file.exists(sysdata_path)) {
+  load(sysdata_path, envir = sysdata_env)
+}
 sysdata_env$.aicha <- .aicha
 save(
   list = ls(sysdata_env, all.names = TRUE),
