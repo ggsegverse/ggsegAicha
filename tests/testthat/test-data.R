@@ -34,8 +34,11 @@ describe("aicha_sub atlas", {
 
   it("has 20 parcels per hemisphere", {
     core <- ggseg.formats::atlas_core(aicha_sub())
-    expect_equal(nrow(core), 40)
-    expect_equal(as.integer(table(core$hemi)[c("left", "right")]), c(20L, 20L))
+    expect_identical(nrow(core), 40L)
+    expect_identical(
+      as.integer(table(core$hemi)[c("left", "right")]),
+      c(20L, 20L)
+    )
   })
 
   it("covers the five subcortical structures", {
