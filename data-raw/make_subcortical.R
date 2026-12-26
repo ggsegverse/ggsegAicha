@@ -136,15 +136,8 @@ dir.create(work_dir, showWarnings = FALSE, recursive = TRUE)
 
 lut <- read_aicha_lut()
 
-# The published volume is right-handed (RAS); mni152.register.dat assumes
-# LAS, so the grid is reordered first. World positions do not change.
-volume_las <- reorient_volume(
-  volume,
-  file.path(work_dir, "aicha_sub_las.nii.gz")
-)
-
 merged <- prepare_subcortical_mni152(
-  input_volume = volume_las,
+  input_volume = volume,
   labels = lut$idx,
   lut = lut,
   output_file = file.path(work_dir, "aicha_sub_in_aseg.nii.gz")
