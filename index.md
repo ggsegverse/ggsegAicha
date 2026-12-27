@@ -2,9 +2,9 @@
 
 This package contains datasets for plotting the AICHA atlas for ggseg:
 the cortical parcellation
-([`aicha()`](https://ggseg.github.io/ggsegAicha/reference/aicha.md), 342
-regions) and the subcortical one
-([`aicha_sub()`](https://ggseg.github.io/ggsegAicha/reference/aicha_sub.md),
+([`aicha()`](https://ggsegverse.github.io/ggsegAicha/reference/aicha.md),
+342 regions) and the subcortical one
+([`aicha_sub()`](https://ggsegverse.github.io/ggsegAicha/reference/aicha_sub.md),
 20 parcels per hemisphere).
 
 Joliot M, Jobard G, Naveau M, Delcroix N, Petit L, Zago L, … &

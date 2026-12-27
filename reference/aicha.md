@@ -30,7 +30,7 @@ homotopic areas. *Journal of Neuroscience Methods*, 254, 46-59.
 ## See also
 
 Other ggseg_atlases:
-[`aicha_sub()`](https://ggseg.github.io/ggsegAicha/reference/aicha_sub.md)
+[`aicha_sub()`](https://ggsegverse.github.io/ggsegAicha/reference/aicha_sub.md)
 
 ## Examples
 

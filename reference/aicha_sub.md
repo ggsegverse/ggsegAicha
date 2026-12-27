@@ -29,7 +29,7 @@ anatomical context rather than floating. Colour follows the structure:
 one hue per structure, with its numbered parcels in shades of that hue.
 
 For the cortical half of AICHA see
-[`aicha()`](https://ggseg.github.io/ggsegAicha/reference/aicha.md).
+[`aicha()`](https://ggsegverse.github.io/ggsegAicha/reference/aicha.md).
 
 ## References
 
@@ -41,7 +41,7 @@ homotopic areas. *Journal of Neuroscience Methods*, 254, 46-59.
 ## See also
 
 Other ggseg_atlases:
-[`aicha()`](https://ggseg.github.io/ggsegAicha/reference/aicha.md)
+[`aicha()`](https://ggsegverse.github.io/ggsegAicha/reference/aicha.md)
 
 ## Examples
 

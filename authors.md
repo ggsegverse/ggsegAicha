@@ -11,12 +11,12 @@ Source:
 [`DESCRIPTION`](https://github.com/ggsegverse/ggsegAicha/blob/main/DESCRIPTION)
 
 Mowinckel A (2026). *ggsegAicha: AICHA Atlas for the 'ggseg' Ecosystem*.
-R package version 3.0.0, <https://github.com/ggsegverse/ggsegAicha>.
+R package version 3.0.0, <https://ggsegverse.github.io/ggsegAicha/>.
 
     @Manual{,
       title = {ggsegAicha: AICHA Atlas for the 'ggseg' Ecosystem},
       author = {Athanasia Mo Mowinckel},
       year = {2026},
       note = {R package version 3.0.0},
-      url = {https://github.com/ggsegverse/ggsegAicha},
+      url = {https://ggsegverse.github.io/ggsegAicha/},
     }
