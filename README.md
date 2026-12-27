@@ -43,6 +43,7 @@ pak::pak("ggsegverse/ggsegAicha")
 
 ``` r
 library(ggseg)
+library(ggseg.formats)
 library(ggsegAicha)
 
 plot(aicha())
