@@ -7,7 +7,7 @@
 <!-- badges: start -->
 
 [![R-CMD-check](https://github.com/ggsegverse/ggsegAicha/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/ggsegverse/ggsegAicha/actions/workflows/R-CMD-check.yaml)
-[![r-universe](https://ggseg.r-universe.dev/badges/ggsegAicha.png)](https://ggseg.r-universe.dev/ggsegAicha)
+[![r-universe](https://ggsegverse.r-universe.dev/badges/ggsegAicha.png)](https://ggsegverse.r-universe.dev/ggsegAicha)
 <!-- badges: end -->
 
 This package contains datasets for plotting the AICHA atlas for ggseg:
@@ -21,11 +21,11 @@ homotopic areas. *Journal of Neuroscience Methods*, 254, 46-59.
 ## Installation
 
 We recommend installing the ggseg-atlases through the ggseg
-[r-universe](https://ggseg.r-universe.dev/ui#builds):
+[r-universe](https://ggsegverse.r-universe.dev/#builds):
 
 ``` r
 options(repos = c(
-  ggseg = "https://ggseg.r-universe.dev",
+  ggsegverse = "https://ggsegverse.r-universe.dev",
   CRAN = "https://cloud.r-project.org"
 ))
 
