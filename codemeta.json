@@ -4,6 +4,7 @@
   "identifier": "ggsegAicha",
   "description": "AICHA (Atlas of Intrinsic Connectivity of Homotopic Areas) atlas for the 'ggseg' ecosystem. Provides cortical and subcortical 'ggseg_atlas' objects with 2D polygon geometry and 3D vertex or mesh data, for use with 'ggseg' and 'ggseg3d'.",
   "name": "ggsegAicha: AICHA Atlas for the 'ggseg' Ecosystem",
+  "relatedLink": "https://ggsegverse.github.io/ggsegAicha/",
   "codeRepository": "https://github.com/ggsegverse/ggsegAicha",
   "issueTracker": "https://github.com/ggsegverse/ggsegAicha/issues",
   "license": "https://spdx.org/licenses/MIT",
@@ -143,7 +144,7 @@
     },
     "SystemRequirements": null
   },
-  "fileSize": "5028.699KB",
+  "fileSize": "4895.339KB",
   "releaseNotes": "https://github.com/ggsegverse/ggsegAicha/blob/main/NEWS.md",
   "readme": "https://github.com/ggsegverse/ggsegAicha/blob/main/README.md",
   "contIntegration": "https://github.com/ggsegverse/ggsegAicha/actions/workflows/R-CMD-check.yaml"
