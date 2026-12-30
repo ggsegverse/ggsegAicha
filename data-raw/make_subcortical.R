@@ -138,12 +138,12 @@ lut <- read_aicha_lut()
 
 merged <- prepare_subcortical_mni152(
   input_volume = volume,
-  labels = lut$idx,
+  idx = lut$idx,
   lut = lut,
   output_file = file.path(work_dir, "aicha_sub_in_aseg.nii.gz")
 )
 
-slabs <- subcortical_slabs(
+slabs <- subcortical_views(
   merged$volume,
   labels = lut$idx,
   coronal = 2,
@@ -155,7 +155,7 @@ raw <- create_subcortical_from_volume(
   input_volume = merged,
   atlas_name = "aicha_sub",
   output_dir = work_dir,
-  slabs = slabs,
+  views = slabs,
   skip_existing = FALSE,
   cleanup = FALSE
 )
@@ -199,7 +199,7 @@ aicha_sub <- raw |>
   ) |>
   atlas_view_gather() |>
   atlas_dilate(0.6, exclude = ggseg.formats::context()) |>
-  atlas_simplify(keep = 0.2, labels = ggseg.formats::context()) |>
+  atlas_simplify(keep = 0.2, pattern = ggseg.formats::context()) |>
   atlas_simplify(keep = 0.25, exclude = ggseg.formats::context()) |>
   atlas_smooth(smoothness = 0.4) |>
   # The two slabs that between them draw all 40 parcels, one of each plane.
