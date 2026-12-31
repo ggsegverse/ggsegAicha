@@ -1,12 +1,12 @@
 Package: ggsegAicha
-Title: AICHA Atlas for the 'ggseg' Ecosystem
-Version: 3.0.0
+Title: AICHA Atlas for the 'ggsegverse' Ecosystem
+Version: 3.0.1
 Authors@R: c(person("Athanasia Mo", "Mowinckel",
                     email = "a.m.mowinckel@psykologi.uio.no",
                     role = c("aut", "cre"),
                     comment = c(ORCID = "0000-0002-5756-0223")))
 Description: AICHA (Atlas of Intrinsic Connectivity of Homotopic Areas) atlas
-    for the 'ggseg' ecosystem. Provides cortical and subcortical 'ggseg_atlas'
+    for the 'ggsegverse' ecosystem. Provides cortical and subcortical 'ggseg_atlas'
     objects with 2D polygon geometry and 3D vertex or mesh data, for use with
     'ggseg' and 'ggseg3d'.
 License: MIT + file LICENSE

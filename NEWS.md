@@ -1,3 +1,7 @@
+# ggsegAicha 3.0.1
+
+- The package describes itself as part of the ggsegverse
+
 # ggsegAicha 3.0.0
 
 * `aicha` and `aicha_sub` are rebuilt with the current ggseg.extra pipeline
